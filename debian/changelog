@@ -1,5 +1,379 @@
-template-repository (1.0-1) unstable; urgency=medium
+nautilus-python (4.1.0-1) unstable; urgency=medium
 
-  * Initial release
+  * New upstream release
+  * Move Maintainer from Debian GNOME to Debian GNOME Extras
+  * Remove remaining patch: no longer needed
+  * Bump Standards Version to 4.7.3
 
- -- Tsic404 <liuheng@deepin.org>  Sat, 28 Jan 2023 13:46:49 +0800
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sat, 10 Jan 2026 15:03:33 -0500
+
+nautilus-python (4.0.1-3) unstable; urgency=medium
+
+  * Add patch to use nautilus 4.1 instead of 4.0 API
+  * Update Depends: gir1.2-nautilus-4.0 → gir1.2-nautilus-4.1
+  * Bump Standards Version to 4.7.2
+  * Remove obsolete Rules-Requires-Root: no field
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Mon, 08 Sep 2025 10:35:20 -0400
+
+nautilus-python (4.0.1-2) unstable; urgency=medium
+
+  * Remove Josselin Mouette from uploaders, with thanks for
+    previous work on this package (Closes: #930191)
+  * Run wrap-and-sort
+  * Bump Standards Version to 4.7.0
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sun, 19 Jan 2025 09:58:39 -0500
+
+nautilus-python (4.0.1-1) unstable; urgency=medium
+
+  * New upstream release
+  * Add debian/upstream/metadata
+  * Stop using debian/control.in and dh-sequence-gnome
+  * Update standards version to 4.6.2, no changes needed
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 03 May 2024 14:27:37 -0400
+
+nautilus-python (4.0-1) unstable; urgency=medium
+
+  * New upstream release
+  * Drop all patches: applied in new release
+  * Release to unstable
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Sun, 18 Sep 2022 07:09:20 -0400
+
+nautilus-python (4.0~alpha-2) experimental; urgency=medium
+
+  * Cherry-pick some docs improvements
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Wed, 17 Aug 2022 10:25:32 -0400
+
+nautilus-python (4.0~alpha-1) experimental; urgency=medium
+
+  * New upstream release
+     - Build against nautilus 43 (Closes: #1016960)
+     - This is a major API break and it's expected that all
+       nautilus-python extensions will need code changes
+  * Add Breaks against several packaged nautilus-python extensions
+  * Build with meson
+  * Build and install docs (Closes: #960671)
+  * debian/docs: NEWS and README are now Markdown files
+  * Build-Depend on debhelper-compat 13
+  * Build-Depend on dh-sequence-gnome & dh-sequence-python3
+  * debian/control.in: Bump Standards-Version to 4.6.1
+  * debian/control.in: Set Rules-Requires-Root: no
+  * debian/rules: Drop unneeded -Wl,--as-needed
+  * Drop patch: applied in new release
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 15 Aug 2022 08:19:15 -0400
+
+nautilus-python (1.2.3-3.1) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * debian/control{,in}: Add missing build-dependency gtk-doc-tools.
+    (Closes: #978868)
+
+ -- Boyuan Yang <byang@debian.org>  Wed, 29 Sep 2021 21:24:28 -0400
+
+nautilus-python (1.2.3-3) unstable; urgency=high
+
+  * Fix up debian/patches/gcc10.patch to work properly (Closes: #960079)
+
+ -- Andreas Henriksson <andreas@fatal.se>  Tue, 12 May 2020 13:54:14 +0200
+
+nautilus-python (1.2.3-2) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Laurent Bigonville ]
+  * debian/control.in: Bump libnautilus-extension-dev build-dependency to
+    3.27.90, this is the release that starts to ship nautilus-extension.h
+
+  [ Moritz Mühlenhoff ]
+  * Drop python-nautilus binary package (Python2) (Closes: #937115)
+
+  [ Andreas Henriksson ]
+  * Add debian/patches/gcc10.patch (Closes: #957578)
+
+ -- Andreas Henriksson <andreas@fatal.se>  Fri, 24 Apr 2020 16:23:25 +0200
+
+nautilus-python (1.2.3-1) unstable; urgency=medium
+
+  * New upstream release
+  * Build-Depend on python-gi (and python3-gi) (Closes: #945037)
+
+ -- Jeremy Bicha <jbicha@debian.org>  Mon, 18 Nov 2019 19:21:40 -0500
+
+nautilus-python (1.2.2-3) unstable; urgency=medium
+
+  [ Jonas Meurer ]
+  * Build nautilus bindings for python3 (Closes: #911082)
+
+  [ Andreas Henriksson ]
+  * Describe python2 version as deprecated
+    - will be removed shortly, this intermediate upload still contains it
+      to give reverse dependencies chance to migrate smoothly.
+    See: #937115
+
+ -- Andreas Henriksson <andreas@fatal.se>  Mon, 21 Oct 2019 12:20:06 +0200
+
+nautilus-python (1.2.2-2) unstable; urgency=medium
+
+  * Add -Wl,-O1 to our LDFLAGS
+  * Bump Standards-Version to 4.3.0
+
+ -- Jeremy Bicha <jbicha@debian.org>  Thu, 27 Dec 2018 11:18:48 -0500
+
+nautilus-python (1.2.2-1) unstable; urgency=medium
+
+  * New upstream release (Closes: #725665, #907591) (LP: #1529460)
+  * Build-Depend on pkg-config
+  * Update Vcs fields for migration to https://salsa.debian.org/
+  * debian/copyright: Switch to the machine-readable 1.0 format
+  * Bump Standards-Version to 4.2.1
+  * Drop all patches: applied in new release
+
+ -- Jeremy Bicha <jbicha@debian.org>  Mon, 08 Oct 2018 13:01:38 -0400
+
+nautilus-python (1.1-6) unstable; urgency=medium
+
+  * Update Vcs fields for conversion to git
+  * Add debian/gbp.conf
+  * Bump Standards-Version to 4.1.2
+  * Bump debhelper compat to 11
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sun, 17 Dec 2017 17:29:50 -0500
+
+nautilus-python (1.1-5) unstable; urgency=medium
+
+  * Switch from cdbs to dh
+  * Bump debhelper compat to 10
+  * Bump Standards-Version to 4.1.1
+  * debian/rules:
+    - Adapt to nautilus multi-archification
+    - Enable all hardening flags
+
+ -- Jeremy Bicha <jbicha@debian.org>  Sat, 11 Nov 2017 15:05:06 -0500
+
+nautilus-python (1.1-4) unstable; urgency=low
+
+  * Team upload.
+  * Sync with ubuntu (Closes: #697565, #558613, #725665)
+    - debian/control(.in) changes excluded except added dh-autoreconf b-d
+
+ -- Andreas Henriksson <andreas@fatal.se>  Wed, 09 Oct 2013 23:48:55 +0200
+
+nautilus-python (1.1-3ubuntu3) saucy; urgency=low
+
+  [ Doug McMahon ]
+  * d/p/02_python_multiarch_path.patch: Follow up fix for i386 multiarch.
+    (LP: #1170017)
+
+ -- Barry Warsaw <barry@ubuntu.com>  Wed, 29 May 2013 16:34:23 -0400
+
+nautilus-python (1.1-3ubuntu2) saucy; urgency=low
+
+  [ Dr.Amr Osman ]
+  * debian/patches/02_python_multiarch_path.patch: Add 64bit multiarch
+    search paths for libpython2.7.so.  (LP: #1170017)
+
+ -- Barry Warsaw <barry@ubuntu.com>  Tue, 28 May 2013 16:26:27 -0400
+
+nautilus-python (1.1-3ubuntu1) raring; urgency=low
+
+  * Fix FTBFS with python multiarch headers; Add dh-autoreconf to control;
+    Add autoreconf to rules
+    - update debian/control
+    - update debian/rules
+    - add debian/patches/02_python_multiarch_path.patch
+    - update debian/patches/series
+
+ -- Micah Gersten <micahg@ubuntu.com>  Sun, 06 Jan 2013 17:52:30 -0600
+
+nautilus-python (1.1-3) unstable; urgency=low
+
+  * Bump debhelper compatibility to 8.
+  * Set pkg-gnome-maintainers@lists.alioth.debian.org as Maintainer.
+  * Tighten dependency on python-gi to ensure it has dynamic bindings support.
+    Closes: #652109
+
+ -- Michael Biebl <biebl@debian.org>  Thu, 15 Dec 2011 01:00:58 +0100
+
+nautilus-python (1.1-2) unstable; urgency=low
+
+  [ Josselin Mouette ]
+  * Replace python-gobject by python-gi.
+
+  [ Martin Pitt ]
+  * Add 00git_open_terminal_example_GI.patch: Use GI GConf bindings in open
+    terminal example. Patch taken from upstream git.
+  * Add 01_port_examples_to_GI.patch: Port remaining examples to GI
+    bindings/GSettings. (Closes: #649910, LP: #898959)
+
+ -- Martin Pitt <mpitt@debian.org>  Fri, 02 Dec 2011 07:40:34 +0100
+
+nautilus-python (1.1-1) unstable; urgency=low
+
+  * New upstream release.
+    - Transition to nautilus 3 (Closes: #637315)
+  * debian/control.in:
+    - Adjusts {build-}dependencies
+    - Bump Standards-Version to 3.9.2 (no further changes)
+    - Add Vcs-* fields
+  * Switch to dpkg-source 3.0 (quilt) format
+  * debian/dirs: Create system-wide extensions directory to new location
+  * debian/watch: Switch to .xz tarballs
+  * debian/README.Debian: Update to new locations
+  * debian/lintian-overrides: Add an override for the empty system-wide
+    extensions directory
+  * debian/copyright: Add missing copyright statements
+
+ -- Laurent Bigonville <bigon@debian.org>  Wed, 19 Oct 2011 22:04:10 +0200
+
+nautilus-python (0.6.1-1) unstable; urgency=low
+
+  [ Josselin Mouette ]
+  * Require python-gconf instead of python-gnome2. Closes: #541582.
+  * Add missing dependency on python-gtk2.
+  * Drop useless .la files.
+
+  [ Emilio Pozuelo Monfort ]
+  * New upstream release.
+  * debian/patches/02_libeel.patch,
+    debian/patches/10_dlopen-nasty.patch,
+    debian/patches/50_CVE-2009-0317.patch,
+    debian/patches/70_missing_m4.patch,
+    debian/patches/90_relibtoolize.patch:
+    - Removed, no longer needed / applied upstream.
+  * debian/control.in:
+    - Remove libgnomevfs-dev from build depends, add python-gobject-dev.
+    - Standards-Version is 3.8.4, no changes needed.
+  * debian/watch:
+    - Don't uupdate.
+  * debian/control.in,
+    debian/rules:
+    - Remove quilt support, no longer needed.
+
+ -- Emilio Pozuelo Monfort <pochu@debian.org>  Sat, 30 Jan 2010 14:12:47 +0100
+
+nautilus-python (0.5.1-2) unstable; urgency=low
+
+  * Remove useless libeel build-dependency.
+
+ -- Josselin Mouette <joss@debian.org>  Sat, 25 Apr 2009 12:51:34 +0200
+
+nautilus-python (0.5.1-1) unstable; urgency=low
+
+  * New upstream release.
+  * Switch to quilt; build-depend on quilt.
+  * Rename un-numbered patches.
+  * 01_fix-extension-directory.patch: removed, fixed upstream.
+  * 02_libeel.patch: drop eel requirement.
+  * update.patch: removed, merged upstream.
+  * 70_missing_m4.patch: add missing m4 macros to acinclude.m4.
+  * 90_relibtoolize.patch: as the name says.
+  * Use debhelper compatibility mode 7.
+  * Refer to versioned GPL in the copyright.
+
+ -- Josselin Mouette <joss@debian.org>  Thu, 16 Apr 2009 18:30:58 +0200
+
+nautilus-python (0.5.0-2) unstable; urgency=low
+
+  [ Loic Minier ]
+  * Section is gnome says ftpmasters.
+  * Wrap build-deps and deps.
+  * Add ${misc:Depends}.
+
+  [ Emilio Pozuelo Monfort ]
+  * Change section back to python, override has been fixed.
+  * Do not duplicate the section in the binary package stanza.
+
+  [ Josselin Mouette ]
+  * 50_CVE-2009-0317.patch: fix CVE-2009-0317: untrusted search path
+    vulnerability. Closes: #513419
+  * Standards version is 3.8.1.
+  * Upload to unstable.
+  * Pass --no-act to dh_makeshlibs.
+
+ -- Josselin Mouette <joss@debian.org>  Tue, 07 Apr 2009 15:51:10 +0200
+
+nautilus-python (0.5.0-1) experimental; urgency=low
+
+  * New upstream release, depends on Nautilus 2.22 so target experimental
+  * Add watch file, and patches from Ubuntu
+  * Also add nasty patch to load libpython2.5.so.1. Ugly.
+
+ -- Ross Burton <ross@debian.org>  Sun, 20 Apr 2008 16:33:37 +0100
+
+nautilus-python (0.4.3-2) unstable; urgency=low
+
+  [ Ross Burton ]
+  * Acknowledge NMU.
+  * Add to pkg-gnome team maintainership.
+  * Bump Standards.
+  * Fix FSF address.
+
+  [ Loic Minier ]
+  * Add a get-orig-source target to retrieve the upstream tarball.
+
+ -- Ross Burton <ross@debian.org>  Thu, 26 Apr 2007 11:12:37 +0100
+
+nautilus-python (0.4.3-1.1) unstable; urgency=low
+
+  * NMU.
+  * Upload to unstable.
+  * Drop dependency on python2.3, lowering severity of #373465.
+
+ -- Matthias Klose <doko@debian.org>  Mon,  1 Jan 2007 11:36:59 +0100
+
+nautilus-python (0.4.3-1) experimental; urgency=low
+
+  * New upstream releases.
+    - Should not cause nautilus to crash anymore. (Closes: #304370)
+  * Add CDBS' utils.
+    [debian/rules]
+  * Add CDBS' simple patch system.
+    [debian/patches, debian/rules]
+  * Merge patch by Sam Morris to ease use of the package:
+    - Add a README.Debian file containing notes on usage.
+      [debian/README.Debian]
+    - Create an empty /usr/lib/nautilus/extensions-1.0/python directory for
+      plugins to be installed into.
+      [debian/dirs]
+    - Add missing libeel2-dev (>= 2.6.0) build-dep.
+      [debian/control]
+
+ -- Loic Minier <lool@dooz.org>  Wed,  1 Mar 2006 20:36:33 +0100
+
+nautilus-python (0.4.1-1) experimental; urgency=low
+
+  [ Ross Burton ]
+  * New upstream release (closes: #314297)
+    - Threading fixes (closes: #304019)
+    - Examples are not installed by default (closes: #309653)
+  * Change build-dep to nautilus-extension (closes: #323743)
+  * Tighten build-deps
+
+  [Sebastien Bacher ]
+  * debian/control:
+    - build with the current gnome-python packages.
+
+ -- Ross Burton <ross@debian.org>  Wed, 12 Oct 2005 21:03:53 +0100
+
+nautilus-python (0.3.0-3) unstable; urgency=low
+
+  * Add Depends on python-gnome2
+
+ -- Ross Burton <ross@debian.org>  Tue,  8 Mar 2005 13:44:23 +0000
+
+nautilus-python (0.3.0-2) unstable; urgency=low
+
+  * Build-Dep on python-gnome2-dev (closes: #283026)
+
+ -- Ross Burton <ross@debian.org>  Mon, 29 Nov 2004 10:46:07 +0000
+
+nautilus-python (0.3.0-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Ross Burton <ross@debian.org>  Wed,  6 Oct 2004 18:02:08 +0100
